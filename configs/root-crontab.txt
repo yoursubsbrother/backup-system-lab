@@ -1,0 +1,1 @@
+30 2 * * * /usr/local/bin/lab-backup.sh >> /var/log/lab-backup-cron.log 2>&1

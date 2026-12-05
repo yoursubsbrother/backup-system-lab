@@ -28,3 +28,10 @@
 - Cause: not found. The file on disk was correct.
 - Lesson: after writing a script with a heredoc, always cat it back and
   run it. Trust the file on disk, not the echo of the paste.
+
+## scp run in the wrong terminal
+- Symptom: scp asked for a password and said the local path configs/root-crontab.txt does not exist.
+- Cause: I ran it in the VM tab, where the repo folder does not exist.
+- Fix: run the scp in the host tab, in the repo folder.
+- Lesson: check the terminal tab name (web-server or backup-system-lab)
+  before pasting. hostname also tells you where you are.
