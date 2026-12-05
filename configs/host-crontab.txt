@@ -1,0 +1,1 @@
+15 3 * * * (date '+\%F \%T'; /usr/bin/rsync -a -e "ssh -i /home/bbro19/.ssh/vm_backup -o IdentitiesOnly=yes -o BatchMode=yes" sysadmin@192.168.122.10:/var/backups/lab/ /home/bbro19/vm-backups/web-server/ && echo "rsync ok") >> /home/bbro19/vm-backups/rsync.log 2>&1
