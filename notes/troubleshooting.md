@@ -11,3 +11,11 @@
 
 ## tar: Removing leading '/' from member names
 - Normal warning, not an error. The archive stores relative paths.
+
+## scp closed the connection once
+- Symptom: scp printed "Connection closed by ... port 22" right after the
+  passphrase prompt, and the file in scripts/ was still the old version.
+- Check: the VM was running, and the same scp worked on the next try.
+- Cause: not found. I did not guess; the retry succeeded.
+- Lesson: after every scp, confirm the copy is the new one (file size, or
+  grep for a line that only exists in the new version) before committing.
