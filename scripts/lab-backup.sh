@@ -45,12 +45,17 @@ done
 log INFO "starting backup: $ARCHIVE_NAME"
 tar -czf "$ARCHIVE" "${SOURCES[@]}"
 
+# --- verify ---
+tar -tzf "$ARCHIVE" > /dev/null
+(cd "$BACKUP_DIR" && sha256sum "$ARCHIVE_NAME" > "${ARCHIVE_NAME}.sha256")
+
 SIZE="$(du -h "$ARCHIVE" | cut -f1)"
 log INFO "backup ok: $ARCHIVE_NAME ($SIZE)"
 
 # --- rotation ---
 log INFO "removing backups older than ${KEEP_DAYS} days"
-find "$BACKUP_DIR" -maxdepth 1 -type f -name "${HOST_NAME}_*.tar.gz" \
+find "$BACKUP_DIR" -maxdepth 1 -type f \
+  \( -name "${HOST_NAME}_*.tar.gz" -o -name "${HOST_NAME}_*.tar.gz.sha256" \) \
   -mtime +$((KEEP_DAYS - 1)) -print -delete | while read -r old; do
   log INFO "deleted: $old"
 done

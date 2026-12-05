@@ -19,3 +19,12 @@
 - Cause: not found. I did not guess; the retry succeeded.
 - Lesson: after every scp, confirm the copy is the new one (file size, or
   grep for a line that only exists in the new version) before committing.
+
+## Pasted heredoc looked cut off in the terminal
+- Symptom: after pasting the script v7 heredoc, the echoed lines in the
+  terminal looked cut off and mixed with the next command.
+- Check: cat of the script showed the complete file, and the script ran
+  with exit code 0 and wrote the .sha256 file.
+- Cause: not found. The file on disk was correct.
+- Lesson: after writing a script with a heredoc, always cat it back and
+  run it. Trust the file on disk, not the echo of the paste.
