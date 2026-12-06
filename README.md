@@ -66,7 +66,7 @@ Every safety feature was tested on purpose: a renamed source folder, a huge free
 
 - VM, root crontab: `30 2 * * *` runs the backup at 02:30 ([configs/root-crontab.txt](configs/root-crontab.txt))
 - Host, user crontab: `15 3 * * *` pulls the backups with rsync at 03:15 ([configs/host-crontab.txt](configs/host-crontab.txt))
-- Both were tested first with an every-minute schedule, and the real schedule was tested a few minutes ahead of time.
+- Both were tested first with an every-minute schedule. The VM schedule was also tested a few minutes ahead of its real time. The host pull has not yet run unattended at its real 03:15 time, because the VM is normally shut off.
 
 ![Cron every minute](screenshots/08-cron-every-minute.png)
 
